@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper below."
 title: "kossou-forecast: daily forecasting of Lake Kossou water levels from open-access satellite altimetry"
 license: MIT
+repository-code: "https://github.com/diabate-gif/OPTiv2026_supplementary"
 authors:
   - family-names: Diabate
     given-names: Nagbégna

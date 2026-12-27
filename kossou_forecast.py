@@ -15,21 +15,21 @@ One file, in this order:
   5. Evaluation (MAE per lead, block bootstrap, Diebold–Mariano + Holm, reliability horizon, CRPS,
      interval score, coverage, split-conformal intervals, scores at real passes, seasons, bias)
   6. Sensitivity analyses (detector threshold, false positives/negatives, Monte Carlo convergence)
-  7. Gauge-period hindcast (independent test against the in-situ gauge, 2020–2022)
+  7. In-situ-period hindcast (independent test against the in-situ data, 2020–2022)
   8. Check of the day-1 advantage of persistence
   9. Figures (vector SVG by default)
  10. Command line
 
 Data (semicolon-separated, day-first dates):
   alti.csv    DATE;WATER_LEVEL;WSE_U        (DAHITI, Lake Kossou)
-  insitu.csv  DATE;IN_SITU_WL               (CIE gauge, daily)
+  insitu.csv  DATE;IN_SITU_WL               (CIE in-situ readings, daily)
 
 Usage:
   python kossou_forecast.py --data DIR --out OUT fetch --dahiti-id ID [--key-file F] [--end 2025-12-21]
                                                              # download alti.csv (key in DAHITI_API_KEY or F)
   python kossou_forecast.py --data DIR --out OUT all          # everything (about 40 min on 2 cores)
   python kossou_forecast.py --data DIR --out OUT main         # main experiment + evaluation
-  python kossou_forecast.py --data DIR --out OUT hindcast     # gauge-period hindcast + evaluation
+  python kossou_forecast.py --data DIR --out OUT hindcast     # in-situ-period hindcast + evaluation
   python kossou_forecast.py --data DIR --out OUT sensitivity  # detector and Monte Carlo checks
   python kossou_forecast.py --data DIR --out OUT persistence  # day-1 persistence check
   python kossou_forecast.py --data DIR --out OUT figures      # figures (needs main and hindcast)
@@ -1196,13 +1196,13 @@ def fig_hindcast(mae_gauge, mae_recon, recon_vs_gauge, sigma, chosen):
     import matplotlib.pyplot as plt
     lead = np.arange(1, H + 1)
     fig, axs = plt.subplots(1, 2, figsize=(W_IN, 2.45), sharey=True, gridspec_kw=dict(wspace=0.08))
-    for ax, tab, title in [(axs[0], mae_gauge, "Against the gauge"), (axs[1], mae_recon, "Against the reconstruction")]:
+    for ax, tab, title in [(axs[0], mae_gauge, "Against in-situ data"), (axs[1], mae_recon, "Against the reconstruction")]:
         ax.axhline(sigma, color="#444444", lw=0.8, ls=(0, (6, 3)))
         for m in ["Persistence", "ClimChange", "LSTM", "GRU", "SimpleRNN"]:
             nm = NAME[m].replace(" (selected)", "") + (" (selected)" if m == chosen else "")
             ax.plot(lead, tab[m].values, ls=LS[m], color=C[m], lw=1.6 if m == chosen else 1.0, marker=MK[m], ms=2.6, markevery=(2, 5), label=nm)
         ax.set_xlim(0.5, 30.5); ax.set_xlabel("Lead time (days)"); ax.set_title(title, loc="left")
-    axs[0].plot(lead, recon_vs_gauge, color="#b03a2e", lw=0.9, ls=(0, (2, 1)), label="Reconstruction vs gauge")
+    axs[0].plot(lead, recon_vs_gauge, color="#b03a2e", lw=0.9, ls=(0, (2, 1)), label="Reconstruction vs in-situ")
     axs[0].set_ylabel("Mean absolute error (m)"); axs[0].text(30.3, sigma, "σ", va="center", fontsize=8, color="#444444")
     ymax = float(np.nanmax(mae_gauge[["Persistence"]].values)) * 1.05; axs[0].set_ylim(0, max(ymax, 0.5))
     _letter(axs[0], "a"); _letter(axs[1], "b")

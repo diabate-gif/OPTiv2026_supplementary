@@ -1,6 +1,6 @@
 # Daily forecasting of Lake Kossou water levels from open-access satellite altimetry
 
-Code, data and results of the paper:
+Code, data, results and online supplementary material of the paper:
 
 > N. Diabate, K.J. Ayikpa, M. Diaby, F.K. Kouame. *A Deep Learning Framework for Daily Forecasting of Lake and Inland Reservoir Water Levels Using Open-Access Satellite Altimetry: Application to Lake Kossou, Côte d'Ivoire.* OPT-iv2026 (ICDTDE2026), Springer (in press).
 
@@ -12,12 +12,12 @@ The framework downloads DAHITI water levels through the DAHITI API, screens gros
 
 | Path | Content |
 |---|---|
-| `kossou_forecast.py` | All the code, in one file (data retrieval, reconstruction, outlier test, networks in NumPy, experiment, evaluation, sensitivity analyses, gauge hindcast, figures) |
+| `kossou_forecast.py` | All the code, in one file (data retrieval, reconstruction, outlier test, networks in NumPy, experiment, evaluation, sensitivity analyses, in-situ hindcast, figures) |
 | `data/alti.csv` | DAHITI series of Lake Kossou used in the paper (205 passes, 3 Aug 2015 – 21 Dec 2025); see `data/README.md` |
 | `results/main/tables/` | Result tables of the main experiment (test: 55 issue dates, Aug 2023 – Nov 2025) |
-| `results/hindcast/tables/` | Result tables of the hindcast scored against the gauge (38 issue dates, Aug 2020 – Mar 2022) |
+| `results/hindcast/tables/` | Result tables of the hindcast scored against in-situ data (38 issue dates, Aug 2020 – Mar 2022) |
 | `figures/` | Figures of the paper and of the supplement (SVG) |
-| `docs/Supplementary_Material.pdf` | Supplementary material (pseudo-code, sensitivity analyses, full tables) |
+| `docs/Supplementary_Material.pdf` | **Online supplementary material** cited in the paper as S1–S12 (pseudo-code, sensitivity analyses, full tables, Figs. S1–S2) |
 
 ## Requirements
 
@@ -36,9 +36,9 @@ python kossou_forecast.py --data data --out results all
 
 Single tasks: `main`, `hindcast`, `sensitivity`, `persistence`, `figures` (SVG by default; `--fig-format pdf|png`), `gradients` (finite-difference check of the networks). `fetch` keeps the raw API answer in `data/raw/` with a time stamp, because DAHITI series are revised over time; `--end 2025-12-21` keeps the period of the paper. The version used in the paper is the one in `data/alti.csv`.
 
-## Gauge data
+## In-situ data
 
-The daily gauge readings of the Compagnie Ivoirienne d'Électricité (CIE) are used only for calibration (outlier threshold, error models, reliability threshold) and for the hindcast. They are **not** included in this repository; they are available from the corresponding author on reasonable request, with the CIE's agreement. With them, place `insitu.csv` (`DATE;IN_SITU_WL`, day-first dates) in `data/` to rerun the experiments. Without them, the result tables in `results/` allow every number of the paper to be checked.
+The daily in-situ readings of the Compagnie Ivoirienne d'Électricité (CIE) are used only for calibration (outlier threshold, error models, reliability threshold) and for the hindcast. They are **not** included in this repository; they are available from the corresponding author on reasonable request, with the CIE's agreement. With them, place `insitu.csv` (`DATE;IN_SITU_WL`, day-first dates) in `data/` to rerun the experiments. Without them, the result tables in `results/` allow every number of the paper to be checked.
 
 ## Citation
 

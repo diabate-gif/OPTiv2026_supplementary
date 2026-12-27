@@ -18,4 +18,4 @@ python kossou_forecast.py --data data --out results fetch --dahiti-id <ID> [--st
 
 ## insitu.csv — not included
 
-Daily gauge readings of the Compagnie Ivoirienne d'Électricité (CIE), August 2015 – April 2022. Available from the corresponding author on reasonable request, with the CIE's agreement. Expected format: `DATE;IN_SITU_WL` (semicolon-separated, dates day/month/year, level in m).
+Daily in-situ readings of the Compagnie Ivoirienne d'Électricité (CIE), August 2015 – April 2022. Available from the corresponding author on reasonable request, with the CIE's agreement. Expected format: `DATE;IN_SITU_WL` (semicolon-separated, dates day/month/year, level in m).
