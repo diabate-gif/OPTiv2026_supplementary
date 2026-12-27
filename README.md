@@ -38,7 +38,7 @@ Single tasks: `main`, `hindcast`, `sensitivity`, `persistence`, `figures` (SVG b
 
 ## In-situ data
 
-The daily in-situ readings of the Compagnie Ivoirienne d'Électricité (CIE) are used only for calibration (outlier threshold, error models, reliability threshold) and for the hindcast. They are **not** included in this repository; they are available from the corresponding author on reasonable request, with the CIE's agreement. With them, place `insitu.csv` (`DATE;IN_SITU_WL`, day-first dates) in `data/` to rerun the experiments. Without them, the result tables in `results/` allow every number of the paper to be checked.
+The daily in-situ readings are used only for calibration (outlier threshold, error models, reliability threshold) and for the hindcast. They are **not** included in this repository; they are available from the corresponding author on reasonable request, with institutional agreements. With them, place `insitu.csv` (`DATE;IN_SITU_WL`, day-first dates) in `data/` to rerun the experiments. Without them, the result tables in `results/` allow every number of the paper to be checked.
 
 ## Citation
 
@@ -46,7 +46,7 @@ Please cite the paper (see `CITATION.cff`) and, for the altimetry data, Schwatke
 
 ## Use of generative AI
 
-Parts of the code (outlier test, evaluation, NumPy port of the authors' networks, API request) were written with Claude (Anthropic) under the authors' direction. The authors checked the code (gradient check, comparison with their original code) and every reported number.
+Parts of the code (outlier test, evaluation, NumPy port of the authors' networks, API request) were reviewed and optimized using Claude (Anthropic) under the authors' direction. The authors checked the code (gradient check, comparison with their original code) and every reported number.
 
 ## Contact
 
