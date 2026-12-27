@@ -1,0 +1,22 @@
+model,season,n,MAE_1_30,MAE_30,horizon,bias_1_30,bias_30,p95_abs_err_30,max_abs_err_30
+SimpleRNN,rising (Aug-Nov),16,0.2813,0.5275,0.0,,,,
+SimpleRNN,recession (Dec-Jul),22,0.2832,0.4882,3.0,,,,
+SimpleRNN,all,38,,,,0.1822,0.3554,1.0455,1.2056
+LSTM,rising (Aug-Nov),16,0.31,0.5012,0.0,,,,
+LSTM,recession (Dec-Jul),22,0.3258,0.5496,0.0,,,,
+LSTM,all,38,,,,0.1949,0.3261,1.2154,1.2875
+GRU,rising (Aug-Nov),16,0.2826,0.5182,0.0,,,,
+GRU,recession (Dec-Jul),22,0.3061,0.4434,0.0,,,,
+GRU,all,38,,,,0.1704,0.3062,1.0423,1.3891
+Persistence,rising (Aug-Nov),16,0.5574,0.9756,2.0,,,,
+Persistence,recession (Dec-Jul),22,0.4719,0.9121,2.0,,,,
+Persistence,all,38,,,,0.101,0.2183,2.1567,2.795
+Climatology,rising (Aug-Nov),16,0.6998,0.682,0.0,,,,
+Climatology,recession (Dec-Jul),22,2.0558,2.1844,0.0,,,,
+Climatology,all,38,,,,1.3583,1.4829,3.0581,3.2086
+ClimChange,rising (Aug-Nov),16,0.2942,0.479,2.0,,,,
+ClimChange,recession (Dec-Jul),22,0.2514,0.4309,5.0,,,,
+ClimChange,all,38,,,,0.1212,0.2457,1.0491,1.2894
+Ridge,rising (Aug-Nov),16,0.4993,0.8353,0.0,,,,
+Ridge,recession (Dec-Jul),22,0.3167,0.5295,0.0,,,,
+Ridge,all,38,,,,0.2069,0.3894,1.4744,1.8407

@@ -1,0 +1,5 @@
+truth_threshold_m,rule,n_nodes_with_gauge,n_true,TP,FP,FN,true_dates,FP_dates
+0.5,retrospective two-sided,119,3,1,0,2,2018-08-27 2019-11-02 2020-02-18,
+0.5,"causal, at own pass",119,3,0,2,3,2018-08-27 2019-11-02 2020-02-18,2018-10-20 2018-11-16
+1.0,retrospective two-sided,119,1,1,0,0,2018-08-27,
+1.0,"causal, at own pass",119,1,0,2,1,2018-08-27,2018-10-20 2018-11-16

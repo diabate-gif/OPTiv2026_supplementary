@@ -1,0 +1,9 @@
+model,method,CRPS,CRPS30,cov_all,cov30,width,width30,interval_score,interval_score30
+SimpleRNN,ensemble,0.1393,0.2045,0.9739,0.9273,1.4363,1.6538,1.6721,2.5189
+SimpleRNN,split conformal,,,0.9473,0.9091,1.0497,1.6299,1.4479,
+LSTM,ensemble,0.1451,0.2038,0.9636,0.9091,1.3921,1.5651,1.7084,2.8299
+LSTM,split conformal,,,0.9594,0.8909,1.0838,1.3713,1.3999,
+GRU,ensemble,0.1164,0.1594,0.9861,0.9636,1.2946,1.3834,1.3571,1.6396
+GRU,split conformal,,,0.9776,0.9818,1.2243,1.8693,1.3257,
+Persistence,deterministic,0.4931,0.9151,,,,,,
+ClimChange,deterministic,0.185,0.3096,,,,,,

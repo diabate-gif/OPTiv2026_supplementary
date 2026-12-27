@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "kossou-forecast: daily forecasting of Lake Kossou water levels from open-access satellite altimetry"
+license: MIT
+authors:
+  - family-names: Diabate
+    given-names: Nagbégna
+    affiliation: "Université Virtuelle de Côte d'Ivoire (UVCI)"
+    orcid: "https://orcid.org/0009-0001-4244-8749"
+  - family-names: Ayikpa
+    given-names: Kacoutchy Jean
+    affiliation: "Université Virtuelle de Côte d'Ivoire (UVCI)"
+    orcid: "https://orcid.org/0000-0002-1209-5874"
+  - family-names: Diaby
+    given-names: Moustapha
+    affiliation: "École Supérieure Africaine des Technologies de l'Information et de la Communication (ESATIC)"
+    orcid: "https://orcid.org/0000-0002-6457-7584"
+  - family-names: Kouame
+    given-names: Fernand Koffi
+    affiliation: "Université Virtuelle de Côte d'Ivoire (UVCI)"
+    orcid: "https://orcid.org/0000-0003-3381-0889"
+preferred-citation:
+  type: conference-paper
+  title: "A Deep Learning Framework for Daily Forecasting of Lake and Inland Reservoir Water Levels Using Open-Access Satellite Altimetry: Application to Lake Kossou, Côte d'Ivoire"
+  authors:
+    - family-names: Diabate
+      given-names: Nagbégna
+    - family-names: Ayikpa
+      given-names: Kacoutchy Jean
+    - family-names: Diaby
+      given-names: Moustapha
+    - family-names: Kouame
+      given-names: Fernand Koffi
+  conference:
+    name: "OPT-iv2026, International Conference ICDTDE2026"
+  publisher:
+    name: Springer
+  year: 2027
+  notes: "In press"

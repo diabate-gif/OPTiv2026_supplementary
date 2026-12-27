@@ -1,0 +1,8 @@
+{
+ "persistence_equals_last_accepted_pass_max_abs_diff_m": 2.842170943040401e-14,
+ "issue_dates_where_last_pass_rejected": [
+  "2023-11-26"
+ ],
+ "mean_abs_target_T_minus_pass_m": 0.0035706985635520347,
+ "mean_abs_target_change_T_to_T+1_m": 0.027362052812766664
+}

@@ -1,0 +1,6 @@
+{
+ "recon_vs_gauge_MAE_target_days": 0.09952157645443412,
+ "recon_vs_gauge_MAE_test_period": 0.1252635369987443,
+ "n_gauge_days_test": 628,
+ "sigma_calibration": 0.131
+}
